@@ -152,3 +152,5 @@ dialog::backdrop { background:#06171bb3; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 @media print { .bar, nav, .pager, .scrub { display:none; } .layout { display:block; } }
+/* icons of the abilities */
+td:has(> .ability) { white-space:nowrap; } .ability { width:30px; height:30px; margin-right:9px; vertical-align:middle; } h3 .ability { width:42px; height:42px; margin-right:12px; }
