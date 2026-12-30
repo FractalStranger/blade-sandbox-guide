@@ -3,6 +3,14 @@
   const $ = (s, root = document) => root.querySelector(s), $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const seconds = f => (f / 60).toFixed(2) + " s";
 
+  // ---- a bookmark to a section that has moved to another page
+  const wanted = decodeURIComponent(location.hash.slice(1));
+  if (wanted && !document.getElementById(wanted)) {
+    const now = { "tonalli-and-abilities": "tonalli", "your-build": "the-build-screen", "your-four-skills": "put-a-skill-on-a-combination", "two-rules": "good-to-know" }[wanted] || wanted;
+    const there = (window.GUIDE_INDEX || []).find(e => e.u.endsWith("#" + now));
+    if (there) location.replace(there.u);
+  }
+
   // ---- action timelines: drag, play or use the slider
   for (const fig of $$(".tl")) {
     const len = +fig.dataset.len, events = JSON.parse(fig.dataset.events);
